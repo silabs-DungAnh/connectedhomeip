@@ -11453,6 +11453,29 @@ provisional cluster CommodityMetering = 2823 {
   readonly attribute int16u clusterRevision = 65533;
 }
 
+/** Custom Hunter Fan cluster with audio feedback functionality. */
+cluster HunterFan = 64512 {
+  revision 1;
+
+  attribute boolean audioFeedbackSettingForTheHunterFan = 0;
+  readonly attribute command_id generatedCommandList[] = 65528;
+  readonly attribute command_id acceptedCommandList[] = 65529;
+  readonly attribute attrib_id attributeList[] = 65531;
+  readonly attribute bitmap32 featureMap = 65532;
+  readonly attribute int16u clusterRevision = 65533;
+
+  request struct SetAudioFeedbackRequest {
+    boolean audioFeedback = 0;
+  }
+
+  response struct AudioFeedbackChanged = 0 {
+    boolean audioFeedback = 0;
+  }
+
+  /** Command to set the audio feedback attribute */
+  command SetAudioFeedback(SetAudioFeedbackRequest): DefaultSuccess = 0;
+}
+
 /** The Test Cluster is meant to validate the generated code */
 internal cluster UnitTesting = 4294048773 {
   revision 1; // NOTE: Default/not specifically set

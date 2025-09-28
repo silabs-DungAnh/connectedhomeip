@@ -3008,6 +3008,7 @@
           "define": "COMMODITY_TARIFF_CLUSTER",
           "side": "client",
           "enabled": 1,
+          "apiMaturity": "provisional",
           "commands": [
             {
               "name": "GetTariffComponentResponse",
@@ -3314,6 +3315,32 @@
           "side": "client",
           "enabled": 1,
           "apiMaturity": "provisional"
+        },
+        {
+          "name": "Hunter Fan",
+          "code": 64512,
+          "mfgCode": null,
+          "define": "HUNTER_FAN_CLUSTER",
+          "side": "client",
+          "enabled": 1,
+          "commands": [
+            {
+              "name": "SetAudioFeedback",
+              "code": 0,
+              "mfgCode": null,
+              "source": "client",
+              "isIncoming": 0,
+              "isEnabled": 1
+            },
+            {
+              "name": "AudioFeedbackChanged",
+              "code": 0,
+              "mfgCode": null,
+              "source": "server",
+              "isIncoming": 1,
+              "isEnabled": 1
+            }
+          ]
         },
         {
           "name": "Unit Testing",

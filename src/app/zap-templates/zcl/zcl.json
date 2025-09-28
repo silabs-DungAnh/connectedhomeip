@@ -58,6 +58,7 @@
         "energy-preference-cluster.xml",
         "ethernet-network-diagnostics-cluster.xml",
         "fan-control-cluster.xml",
+        "hunter-fan-cluster.xml",
         "fault-injection-cluster.xml",
         "fixed-label-cluster.xml",
         "flow-measurement-cluster.xml",

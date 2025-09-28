@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<!--
+Copyright (c) 2023-2025 Project CHIP Authors
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<!--
+Custom Hunter Fan cluster with audio feedback functionality
+-->
+<configurator xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../zcl.xsd">
+  <domain name="HVAC"/>
+  
+  <cluster>
+    <name>Hunter Fan</name>
+    <domain>HVAC</domain>
+    <description>Custom Hunter Fan cluster with audio feedback functionality.</description>
+    <code>0xFC00</code>
+    <define>HUNTER_FAN_CLUSTER</define>
+    <client tick="false" init="false">true</client>
+    <server tick="false" init="false">true</server>
+    <globalAttribute side="either" code="0xFFFD" value="1"/>
+    
+    <attribute side="server" code="0x0000" define="AUDIO_FEEDBACK" type="boolean" writable="true" default="false">
+      <description>Audio feedback setting for the Hunter Fan</description>
+    </attribute>
+    
+    <command source="client" code="0x00" name="SetAudioFeedback">
+      <description>Command to set the audio feedback attribute</description>
+      <arg id="0" name="AudioFeedback" type="boolean"/>
+    </command>
+    
+    <command source="server" code="0x00" name="AudioFeedbackChanged">
+      <description>Event generated when audio feedback setting changes</description>
+      <arg id="0" name="AudioFeedback" type="boolean"/>
+    </command>
+
+  </cluster>
+</configurator>
